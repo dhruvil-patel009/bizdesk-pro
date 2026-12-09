@@ -1,46 +1,38 @@
-import { useEffect, useState } from "react";
-import "./App.css";
+import {
+  HashRouter,
+  Routes,
+  Route,
+  Navigate
+} from "react-router-dom";
 
-function App() {
-  const [status, setStatus] = useState("Connecting...");
+import MainLayout from "./layouts/MainLayout";
+import Dashboard from "./pages/Dashboard";
+import Products from "./pages/Products";
+import Inventory from "./pages/Inventory";
+import Customers from "./pages/Customers";
+import Billing from "./pages/Billing";
+import Reports from "./pages/Reports";
+import Settings from "./pages/Settings";
 
-  useEffect(() => {
-    fetch("http://localhost:5000/api/health")
-      .then((res) => {
-        if (!res.ok) {
-          throw new Error("API request failed");
-        }
-        return res.json();
-      })
-      .then((data) => {
-        setStatus(
-          data.success ? "Backend Connected" : "API Error"
-        );
-      })
-      .catch(() => {
-        setStatus("Backend Disconnected");
-      });
-  }, []);
-
+export default function App() {
   return (
-    <main>
-      <h1>BizDesk Pro</h1>
-      <p>Hybrid Business Management Software</p>
-      <h3>System Status</h3>
-      <p
-        style={{
-          color:
-            status === "Backend Connected"
-              ? "green"
-              : status === "Connecting..."
-                ? "orange"
-                : "red"
-        }}
-      >
-        {status}
-      </p>
-    </main>
+    <HashRouter>
+      <Routes>
+        <Route element={<MainLayout />}>
+          <Route index element={<Dashboard />} />
+          <Route path="products" element={<Products />} />
+          <Route path="inventory" element={<Inventory />} />
+          <Route path="customers" element={<Customers />} />
+          <Route path="billing" element={<Billing />} />
+          <Route path="reports" element={<Reports />} />
+          <Route path="settings" element={<Settings />} />
+
+          <Route
+            path="*"
+            element={<Navigate to="/" replace />}
+          />
+        </Route>
+      </Routes>
+    </HashRouter>
   );
 }
-
-export default App;
